@@ -1,0 +1,34 @@
+<form [formGroup]="contactForm" (ngSubmit)="submit()" class="form-container d-flex flex-column py-5 px-5">
+  <mat-form-field appearance="outline" class="mb-4">
+    <mat-label>Name</mat-label>
+    <input matInput formControlName="name" placeholder="Enter name">
+    <mat-error *ngIf="contactForm.get('name')?.invalid">Name is required</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="my-4">
+    <mat-label>Phone</mat-label>
+    <input matInput formControlName="phone" placeholder="Enter phone">
+    <mat-error *ngIf="contactForm.get('phone')?.invalid">Phone is required</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="my-4">
+    <mat-label>Email</mat-label>
+    <input matInput formControlName="email" placeholder="Enter email">
+    <mat-error *ngIf="contactForm.get('email')?.invalid">Enter a valid email</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="my-4">
+    <mat-label>Department Number</mat-label>
+    <input matInput formControlName="department" placeholder="Enter department-number">
+    <mat-error *ngIf="contactForm.get('department')?.invalid">Department is required</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="my-4">
+    <mat-label>Description</mat-label>
+    <textarea matInput formControlName="description" placeholder="Enter description"></textarea>
+    <mat-error *ngIf="contactForm.get('description')?.invalid">Description is required</mat-error>
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" type="submit">Create Contact</button>
+</form>
+
